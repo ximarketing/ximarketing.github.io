@@ -159,6 +159,9 @@ education:
     institution: "Tsinghua University"
 
 honors:
+  - i18n_id: "hku-outstanding-teacher"
+    year: "2027"
+    title: "HKU Business School Outstanding Teacher Award"
   - i18n_id: "hku-outstanding-researcher"
     year: "2026"
     title: "HKU Business School Outstanding Researcher Award"

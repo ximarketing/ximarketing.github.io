@@ -204,6 +204,7 @@ zh-Hans:
     description: "以下为在研究、学术服务与学业方面获得的部分荣誉。"
     earlier: "查看更早的奖项"
   honors:
+    hku-outstanding-teacher: "香港大学经管学院杰出教师奖"
     hku-outstanding-researcher: "香港大学经管学院杰出研究学者奖"
     marketing-science-service-2025: "《Marketing Science》学术服务奖"
     franco-nicosia-runner-up: "Franco Nicosia 最佳竞争论文奖亚军"
@@ -498,6 +499,7 @@ zh-Hant:
     description: "以下為在研究、學術服務與學業方面獲得的部分榮譽。"
     earlier: "查看較早期的獎項"
   honors:
+    hku-outstanding-teacher: "香港大學經管學院傑出教師獎"
     hku-outstanding-researcher: "香港大學經管學院傑出研究學者獎"
     marketing-science-service-2025: "《Marketing Science》學術服務獎"
     franco-nicosia-runner-up: "Franco Nicosia 最佳競爭論文獎亞軍"

@@ -1057,9 +1057,8 @@ html[lang="zh-Hant"] .profile-card__name-primary-zh {
 }
 
 .honors-section .honor-link {
-  color: var(--xi-primary);
-  text-decoration: underline;
-  text-underline-offset: .16em;
+  color: inherit;
+  text-decoration: none;
 }
 
 .honors-section .more-panel {

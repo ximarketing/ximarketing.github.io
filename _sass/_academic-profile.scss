@@ -1056,6 +1056,12 @@ html[lang="zh-Hant"] .profile-card__name-primary-zh {
   overflow-wrap: break-word;
 }
 
+.honors-section .honor-link {
+  color: var(--xi-primary);
+  text-decoration: underline;
+  text-underline-offset: .16em;
+}
+
 .honors-section .more-panel {
   max-width: 1000px;
   margin-right: auto;

@@ -283,6 +283,14 @@ teaching:
     cta: "View case"
 
 media:
+  - i18n_id: "hkej-retirement-policy-2026"
+    date: "16 Dec 2026"
+    outlet: "香港信报"
+    title: "滿60歲不代表老 退休政策亟待更新"
+    url: "https://www.hkej.com/dailynews/commentary/article/4593090/%E6%BB%BF60%E6%AD%B2%E4%B8%8D%E4%BB%A3%E8%A1%A8%E8%80%81%2B%E9%80%80%E4%BC%91%E6%94%BF%E7%AD%96%E4%BA%9F%E5%BE%85%E6%9B%B4%E6%96%B0"
+    image: "/images/card-visuals/media/hkej.jpg"
+    image_mode: "screenshot"
+    image_link: true
   - i18n_id: "mingpao-mainland-shopping-2026"
     date: "12 Oct 2026"
     outlet: "明報 Ming Pao"

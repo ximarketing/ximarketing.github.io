@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://intranet.ximarketing.ai/research/conditionalprob/api/; style-src 'unsafe-inline'; script-src 'sha256-Z/XtXm0f1BeWUgje0K8qe35SCyYxozG5aAgXJWz7TDQ='; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://intranet.ximarketing.ai/research/conditionalprob/api/; style-src 'unsafe-inline'; script-src 'sha256-g2ZSNRG7FJHPBH6D31AlP2yxNwaxDH2eq7u+OQ+p99s='; form-action 'none'; base-uri 'none'">
 <title>Conditional Probability | Xi Li</title>
 <style>
 :root{--paper:#f6f7f8;--ink:#18263a;--muted:#546579;--line:#dae0e6;--accent:#006859;--a:#007566;--b:#465fbb;--at:#e4f4ee;--bt:#ebefff;--soft:#f5f7f9;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
@@ -18,7 +18,7 @@ input[type=checkbox]{width:17px;height:17px;accent-color:var(--accent);margin:0;
 :focus-visible{outline:3px solid #599ced80;outline-offset:2px}svg{flex:none}a{color:var(--accent)}[hidden]{display:none!important}
 .wrap{width:min(1110px,92%);margin:auto}.row,.between{display:flex;align-items:center;gap:12px}.between{justify-content:space-between}.wrapline{flex-wrap:wrap}.grow{flex:1;min-width:0}
 header{background:#fff;border-bottom:1px solid var(--line)}header .wrap{height:66px}.brand{font:700 24px Georgia,serif;color:var(--ink);text-decoration:none;letter-spacing:-.75px}.slash{color:#b7c0c8;font-weight:400;font-size:20px;margin:0 2px}.caption{font-size:13px;color:var(--muted);font-weight:500}.muted{color:var(--muted);font-size:13px}.small{font-size:12px;color:var(--muted)}.mono{font-family:var(--mono);font-size:12px}.eyebrow{font-size:11px;text-transform:uppercase;font-weight:700;letter-spacing:1.7px;color:var(--accent)}
-#authState{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:550;color:var(--muted)}#authState:before{content:"";width:7px;height:7px;border-radius:50%;background:#a3afbf}#authState.on:before{background:#198667;box-shadow:0 0 0 3px var(--at)}
+#serverState{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:550;color:var(--muted)}#serverState:before{content:"";width:7px;height:7px;border-radius:50%;background:#a3afbf}#serverState.on:before{background:#198667;box-shadow:0 0 0 3px var(--at)}
 main{padding:36px 0 66px}.top{margin:0 0 24px}.top p{margin-top:10px;color:var(--muted);font-size:15px}
 .panel,dialog{background:white;border:1px solid var(--line);border-radius:14px;padding:23px;min-width:0;box-shadow:0 2px 4px #18263a04}
 #gate{max-width:610px;margin:clamp(28px,9vh,110px) auto;background:white;border-top:4px solid var(--accent);padding:36px}#gate p{font-size:15px;color:var(--muted);margin:15px 0 24px}#gate h1{font-size:clamp(31px,4vw,39px);margin-top:17px}#gate .small{margin-top:18px}
@@ -49,32 +49,31 @@ dialog{width:min(620px,94vw);max-height:90vh;color:inherit;box-shadow:0 16px 84p
 #modelList{height:min(45vh,380px);overflow:auto;border-block:1px solid var(--line);margin-top:6px}.model{display:flex;align-items:center;padding:11px 6px;gap:12px;border-bottom:1px solid #ecf0f5;cursor:pointer}.model:hover,.model:has(:checked){background:#f2faf7}.model b,.model small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .model b{font-size:13px;font-weight:600}.model small{font-family:var(--mono);color:var(--muted);font-size:11px}.price{font-size:12px;color:var(--muted);flex:none}.end{justify-content:flex-end}.checks{display:flex;align-items:center;gap:7px;white-space:nowrap;font-size:13px;cursor:pointer}#confirmList{padding-left:18px;overflow-wrap:anywhere;max-height:26vh;overflow:auto}
 @media(max-width:850px){.grid{grid-template-columns:1fr}.wrap{max-width:665px}.controls{order:-1}.panel{padding:18px}.top p{font-size:14px}main{padding:26px 0 42px}.lab-title{margin-top:23px}}
-@media(max-width:540px){.wrap{width:93%}header .wrap{height:55px}.brand{font-size:21px}.row,.between{gap:8px}.caption{font-size:12px}.panel,dialog,#gate{padding:16px}#gate{padding-block:25px}.top{margin-bottom:18px}.steps button{padding:8px 11px}.steps input{width:72px}.cstats>div{padding-left:10px}.cstats b{font-size:19px}.lab-title h2{font-size:20px}.freqrow{gap:7px;grid-template-columns:31px 1fr 1fr}.freqcell{flex-direction:column-reverse;align-items:stretch;gap:3px}.track{flex:none;height:7px}.amount{text-align:left;min-width:0}.pair{gap:6px}.condition-summary{padding:9px}.condition-summary p{font-size:11px}.history-control{flex:1 1 100%}#history{flex:1;max-width:100%;width:0}.exports{gap:6px}.exports button{padding:8px 9px}.model{gap:7px;padding:10px 2px}.price{font-size:11px}.small{font-size:11.5px}#authState{font-size:11px}.col{gap:13px}.model small{font-size:10px}.model b{font-size:12px}.lab-title{gap:12px}.tally{font-size:12px}.prompt{font-size:14px}}
+@media(max-width:540px){.wrap{width:93%}header .wrap{height:55px}.brand{font-size:21px}.row,.between{gap:8px}.caption{font-size:12px}.panel,dialog,#gate{padding:16px}#gate{padding-block:25px}.top{margin-bottom:18px}.steps button{padding:8px 11px}.steps input{width:72px}.cstats>div{padding-left:10px}.cstats b{font-size:19px}.lab-title h2{font-size:20px}.freqrow{gap:7px;grid-template-columns:31px 1fr 1fr}.freqcell{flex-direction:column-reverse;align-items:stretch;gap:3px}.track{flex:none;height:7px}.amount{text-align:left;min-width:0}.pair{gap:6px}.condition-summary{padding:9px}.condition-summary p{font-size:11px}.history-control{flex:1 1 100%}#history{flex:1;max-width:100%;width:0}.exports{gap:6px}.exports button{padding:8px 9px}.model{gap:7px;padding:10px 2px}.price{font-size:11px}.small{font-size:11.5px}#serverState{font-size:11px}.col{gap:13px}.model small{font-size:10px}.model b{font-size:12px}.lab-title{gap:12px}.tally{font-size:12px}.prompt{font-size:14px}}
 
 .danger{color:#a73430}.danger-sure{color:white;background:#ae342e;border-color:#ae342e}.danger-sure:enabled:hover{background:#972e27;border-color:#972e27}
 .model:has(input[data-unsupported]){background:#fafbfc;cursor:default;color:#657487}.model:has(input[data-unsupported]) .price{max-width:42%;text-align:right;font-size:11.5px;white-space:normal}
 .condition summary{justify-content:flex-start;gap:8px}.condition summary span:last-child{margin-left:auto}
 #filters{gap:12px}.model:has(input[data-unsupported]) input{cursor:default}#deleteTitle,#deleteBody{overflow-wrap:anywhere}
+.top .shared{font-size:13px;margin-top:9px}.shared b{color:var(--accent)}
 </style>
 </head>
 <body>
 <header><div class="wrap between">
 <div class="row"><a class="brand" href="/">Xi Li</a><span class="slash">/</span><span class="caption">Research Lab</span></div>
-<span id="authState">Checking access</span>
+<span id="serverState">Connecting</span>
 </div></header>
 <main class="wrap">
 <section class="panel" id="gate">
 <div class="eyebrow">Research workspace</div>
 <h1>Conditional Probability</h1>
-<p id="gateText" role="status">Checking your intranet session…</p>
-<div id="loginRow" hidden>
-<div class="row wrapline"><a href="https://intranet.ximarketing.ai/login" target="_blank" rel="noopener noreferrer" class="btn primary">Sign in to Intranet ↗</a><button id="recheck">Check access</button></div>
-<div class="small">After signing in, return to this tab. This page will check again.</div>
-</div>
+<p id="gateText" role="status">Loading the study and saved runs…</p>
+<div id="retryRow" hidden><button id="recheck">Try again</button></div>
 </section>
 <div id="workspace" hidden>
 <div class="top"><h1>Conditional Probability</h1>
-<p>Compare how language models rate fear in two outbreak scenarios on a scale of 1 to 7.</p></div>
+<p>Compare how language models rate fear in two outbreak scenarios on a scale of 1 to 7.</p>
+<p class="shared"><b>Shared workspace.</b> Anyone with the link can run experiments, download results or delete saved data.</p></div>
 <div id="message" class="errorbox" role="alert" hidden></div>
 <div class="grid">
 <section class="panel">
@@ -138,7 +137,7 @@ dialog{width:min(620px,94vw);max-height:90vh;color:inherit;box-shadow:0 16px 84p
 </dialog>
 <dialog id="deleteDialog">
 <h2 id="deleteTitle"></h2><p id="deleteBody" class="mt"></p>
-<p class="mt muted">Download anything you need first. This action cannot be undone.</p>
+<p class="mt muted">This affects everyone who uses the page. Download anything you need first. This action cannot be undone.</p>
 <div id="typeRow" class="mt"><label for="typeClear">Type <b>CLEAR</b> to confirm</label> <input type="text" id="typeClear" autocomplete="off" size="8"></div>
 <div class="row end mt2"><button data-close autofocus>Cancel</button><button class="danger-sure" id="deleteConfirm">Delete</button></div>
 </dialog>
@@ -155,48 +154,42 @@ const letter=q=>q===1?'A':'B';
 const nameOf=id=>catalog.find(m=>m.id===id)?.name || id;
 let config, catalog=[], selection=[], draft=new Set(), jobs=[], current=null;
 let checking=false, submitting=false, jobVersion=0, timer=0, page=0;
-let loggedIn=false, loadingModels=false;
+let online=false, loadingModels=false;
 const busy=s=>['running','pausing'].includes(s);
 const isActive=()=>jobs.some(j=>busy(j.status));
 const stamp=s=>new Date(s).toLocaleString('en-US',{month:'short',day:'numeric',year:'numeric',hour:'2-digit',minute:'2-digit',second:'2-digit'});
 function message(t='') {$('message').textContent=t; $('message').hidden=!t}
-function signedOut(network=false) {
-  loggedIn=false;
-  clearTimeout(timer); jobVersion++;
-  for(const d of document.querySelectorAll('dialog[open]')) d.close();
-  $('workspace').hidden=true; $('gate').hidden=false; $('loginRow').hidden=false;
-  $('authState').textContent=network?'Connection unavailable':'Private workspace'; $('authState').className='';
-  $('gateText').textContent=network?'The study server could not be reached. Check your connection and try again.':'Sign in with your website intranet account to choose OpenRouter models, run the study and download saved results.';
-  current=null; jobs=[]; catalog=[]; selection=[];
-  for (const id of ['conditions','rows','charts','history','chips','modelList','confirmList']) $(id).replaceChildren();
-  $('results').hidden=true;
+function disconnected() {
+  online=false;clearTimeout(timer);jobVersion++;
+  $('workspace').hidden=true;$('gate').hidden=false;$('retryRow').hidden=false;
+  $('serverState').textContent='Connection unavailable';$('serverState').className='';
+  $('gateText').textContent='The study server could not be reached. Check your connection and try again.';
 }
 async function api(path,body) {
-  const options={credentials:'include',cache:'no-store',redirect:'error'};
+  const options={credentials:'omit',cache:'no-store',redirect:'error'};
   if(body!==undefined) Object.assign(options,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
   const response=await fetch(apiRoot+path,options);
-  if(response.status===401) {signedOut(); throw new Error('Sign in again to continue.')}
   const data=await response.json().catch(()=>null);
-  if(!response.ok||!data) throw new Error(data?.error || 'Study server unavailable ('+response.status+'). Try refreshing.');
+  if(!response.ok||!data) throw Object.assign(new Error(data?.error || 'Study server unavailable ('+response.status+'). Try refreshing.'),{status:response.status});
   return data;
 }
 async function connect() {
-  if(checking||loggedIn)return;
+  if(checking||online)return;
   checking=true; $('recheck').disabled=true;
   try {
-    config=await api('/config'); loggedIn=true;
-    $('authState').textContent='Intranet connected';$('authState').className='on';
+    config=await api('/config'); online=true;
+    $('serverState').textContent='Public workspace';$('serverState').className='on';
     $('gate').hidden=true; $('workspace').hidden=false;
     $('repeat').value=config.repeats; renderQuestions(); update(); message();
     await refresh();
   }catch(e) {
-    if(loggedIn) message(e.message);
-    else if(e.message!=='Sign in again to continue.') signedOut(true);
+    if(online) message(e.message);
+    else disconnected();
   }finally{checking=false;$('recheck').disabled=false}
 }
 $('recheck').onclick=connect;
-window.addEventListener('focus',()=>{if(!loggedIn)connect()});
-window.addEventListener('pageshow',e=>{if(e.persisted) {signedOut();connect()}});
+window.addEventListener('focus',()=>{if(!online)connect()});
+window.addEventListener('pageshow',e=>{if(e.persisted)refresh().catch(e=>message(e.message))});
 function renderQuestions() {
   $('conditions').replaceChildren();
   config.questions.forEach((prompt,i)=>{
@@ -291,7 +284,7 @@ $('go').onclick=async()=>{
   try {
     const data=await api('/runs',{models:selection.slice(),repeats:+$('repeat').value});
     $('confirm').close();await refresh(data.id);$('results').scrollIntoView({block:'start'});
-  }catch(e){$('confirm').close();message(e.message+' Check run history before starting again.');if(loggedIn)await refresh().catch(()=>{})}
+  }catch(e){$('confirm').close();message(e.message+' Check run history before starting again.');if(online)await refresh().catch(()=>{})}
   finally{submitting=false;$('go').disabled=false;update()}
 };
 function listHistory(id){
@@ -329,7 +322,12 @@ async function loadJob(id){
     else if(isActive())timer=setTimeout(()=>refresh(id).catch(e=>message(e.message)),8000);
     if($('message').dataset.poll){message();delete $('message').dataset.poll}
   }catch(e) {
-    if(version!==jobVersion||!loggedIn)return;
+    if(version!==jobVersion||!online)return;
+    if(e.status===404) {
+      current=null; $('results').hidden=true;
+      message('This run was deleted. Updating the shared history.');
+      await refresh().catch(e=>message(e.message));return;
+    }
     $('message').dataset.poll='1';message(e.message+' Reconnecting…');
     timer=setTimeout(()=>loadJob(id),6500);
   }
@@ -342,7 +340,7 @@ $('toggle').onclick=async()=>{
   $('toggle').disabled=true;clearTimeout(timer);jobVersion++;
   try{await api('/runs/'+encodeURIComponent(id)+'/'+action,{});message()}
   catch(e){message(e.message)}
-  finally{if(loggedIn)await refresh(id).catch(e=>message(e.message));$('toggle').disabled=false}
+  finally{if(online)await refresh(id).catch(e=>message(e.message));$('toggle').disabled=false}
 };
 function distributions(r){
   const groups=new Map(r.models.map(id=>[id,[1,2].map(question=>({

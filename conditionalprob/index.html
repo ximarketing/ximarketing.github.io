@@ -1,0 +1,481 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://intranet.ximarketing.ai/research/conditionalprob/api/; style-src 'unsafe-inline'; script-src 'sha256-Z/XtXm0f1BeWUgje0K8qe35SCyYxozG5aAgXJWz7TDQ='; form-action 'none'; base-uri 'none'">
+<title>Conditional Probability | Xi Li</title>
+<style>
+:root{--paper:#f6f7f8;--ink:#18263a;--muted:#546579;--line:#dae0e6;--accent:#006859;--a:#007566;--b:#465fbb;--at:#e4f4ee;--bt:#ebefff;--soft:#f5f7f9;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+h1,h2,h3,p{margin:0}h1{font:normal clamp(32px,4vw,46px)/1.1 Georgia,serif;letter-spacing:-1.5px}h2{font-size:19px;letter-spacing:-.4px}h3{font-size:15px;overflow-wrap:anywhere}
+button,input,select{font:inherit;color:inherit}button,select,summary,label[for],a{cursor:pointer}button,.btn{background:#fff;color:var(--ink);border:1px solid #d2dae1;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;gap:7px;line-height:1.4;font-size:13px;font-weight:600;padding:10px 14px;white-space:nowrap;text-decoration:none;box-shadow:0 1px 2px #18263a06;transition:background .15s}
+button:enabled:hover,.btn:hover{background:var(--soft);border-color:#aab5c0}button:disabled{opacity:.48;cursor:default;box-shadow:none}.primary{background:var(--accent);border-color:var(--accent);color:white}.primary:enabled:hover,.primary.btn:hover{background:#025449;border-color:#025449}.wide{width:100%}
+input,select{border-radius:8px;border:1px solid #cdd6df;background:white;padding:9px 11px;min-width:0;max-width:100%}
+input[type=checkbox]{width:17px;height:17px;accent-color:var(--accent);margin:0;cursor:pointer;flex:none}
+:focus-visible{outline:3px solid #599ced80;outline-offset:2px}svg{flex:none}a{color:var(--accent)}[hidden]{display:none!important}
+.wrap{width:min(1110px,92%);margin:auto}.row,.between{display:flex;align-items:center;gap:12px}.between{justify-content:space-between}.wrapline{flex-wrap:wrap}.grow{flex:1;min-width:0}
+header{background:#fff;border-bottom:1px solid var(--line)}header .wrap{height:66px}.brand{font:700 24px Georgia,serif;color:var(--ink);text-decoration:none;letter-spacing:-.75px}.slash{color:#b7c0c8;font-weight:400;font-size:20px;margin:0 2px}.caption{font-size:13px;color:var(--muted);font-weight:500}.muted{color:var(--muted);font-size:13px}.small{font-size:12px;color:var(--muted)}.mono{font-family:var(--mono);font-size:12px}.eyebrow{font-size:11px;text-transform:uppercase;font-weight:700;letter-spacing:1.7px;color:var(--accent)}
+#authState{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:550;color:var(--muted)}#authState:before{content:"";width:7px;height:7px;border-radius:50%;background:#a3afbf}#authState.on:before{background:#198667;box-shadow:0 0 0 3px var(--at)}
+main{padding:36px 0 66px}.top{margin:0 0 24px}.top p{margin-top:10px;color:var(--muted);font-size:15px}
+.panel,dialog{background:white;border:1px solid var(--line);border-radius:14px;padding:23px;min-width:0;box-shadow:0 2px 4px #18263a04}
+#gate{max-width:610px;margin:clamp(28px,9vh,110px) auto;background:white;border-top:4px solid var(--accent);padding:36px}#gate p{font-size:15px;color:var(--muted);margin:15px 0 24px}#gate h1{font-size:clamp(31px,4vw,39px);margin-top:17px}#gate .small{margin-top:18px}
+.tag{display:inline-flex;align-items:center;font-size:12px;font-weight:650;border-radius:6px;background:#edf1f5;padding:4px 9px;color:#4e5f75}
+.a{background:var(--at);color:var(--a)}.b{background:var(--bt);color:var(--b)}.warn{background:#fff4df;color:#864400}.err{color:#9d3232}
+.grid{display:grid;grid-template-columns:1.1fr 1fr;gap:18px}.col{display:flex;flex-direction:column;gap:16px}
+.condition{padding:12px 0 14px;border-bottom:1px solid #e7ebef}.condition:last-of-type{border-bottom:none;padding-bottom:6px}
+.condition .tag{padding:4px 9px}.cstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}
+.cstats>div{border-left:1px solid #e2e7eb;padding-left:18px}.cstats>div:first-child{padding-left:0;border:0}.cstats b{font-size:21px;font-weight:600;display:block;line-height:1.3;letter-spacing:-.5px}
+summary{font-size:12px;font-weight:550;color:var(--accent);padding:5px 0}.condition summary{display:inline-flex;gap:6px;align-items:center;list-style:none}.condition summary::-webkit-details-marker{display:none}.condition summary:after{content:"＋";font-size:13px}details[open] summary:after{content:"−"}
+.prompt{font:14px/1.65 Georgia,serif;background:var(--soft);border-radius:8px;padding:12px;margin:9px 0 3px;white-space:pre-wrap}
+.promptnote{border-top:1px solid #e7ebef;margin-top:12px;padding-top:13px}
+.fld{font-weight:600;font-size:13px}#choose{color:var(--accent);border:1px solid #9ec3bb}
+.chips{display:flex;gap:6px;flex-wrap:wrap}.chips:empty{display:none}.chips button{font-size:12px;font-weight:500;background:var(--at);border:0;color:#07554d;padding:6px 8px;max-width:100%}.chips span{overflow:hidden;text-overflow:ellipsis}
+.steps{display:flex;align-items:stretch;gap:6px;flex-wrap:wrap;margin-top:8px}.steps button{padding:8px 14px;font-weight:500}.steps .selected{color:var(--accent);border-color:var(--accent);background:#f0f9f5}.steps input{width:90px;flex:1;font-weight:600}
+.tally{font-size:13px;background:var(--soft);border-radius:8px;padding:11px 13px;color:var(--muted);overflow-wrap:anywhere}.tally b{color:var(--ink);font-weight:650}
+#start{padding:12px 16px;font-size:14px}.mt{margin-top:12px}.mt2{margin-top:20px}.push{margin-top:auto}.low{line-height:1.4}.errorbox{background:#fff3ee;border:1px solid #f6d3c8;border-radius:10px;padding:12px 16px;color:#9d3720;margin:15px 0}
+.lab-title{margin:30px 0 14px}.lab-title h2{font-size:22px}.history-control{max-width:100%}#history{font-size:13px;max-width:min(420px,61vw);text-overflow:ellipsis}#empty{text-align:center;padding:33px 16px}.icon{display:inline-flex;align-items:center;color:var(--accent);margin:0 auto 9px}.exports{gap:7px}.exports button{font-size:12px;padding:8px 10px}
+progress{width:100%;height:8px;display:block;margin:12px 0;accent-color:var(--accent);border:0;background:#eef1f5;border-radius:5px;overflow:hidden}progress::-webkit-progress-bar{background:#eef1f5}progress::-webkit-progress-value{background:var(--accent)}
+#charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(450px,100%),1fr));gap:15px;margin:15px 0}.chart h3{font-size:16px}.chart .modelid{word-break:break-all}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}.condition-summary{padding:12px;border-radius:10px}.condition-summary b{display:block;font-size:21px;font-weight:600;letter-spacing:-.5px}.condition-summary p{font-size:12px}
+.freqrow{display:grid;align-items:center;grid-template-columns:32px minmax(0,1fr) minmax(0,1fr);gap:14px;padding:5px 0}
+.freqhead{color:var(--muted);font-size:12px;border-bottom:1px solid #edf0f4;padding:0 0 8px;margin-bottom:5px}.score{font-weight:650;text-align:center}
+.freqcell{display:flex;align-items:center;gap:6px;font-size:12px}.track{height:12px;flex:1;background:#f2f5f7;border-radius:3px;overflow:hidden}.fill{height:100%;border-radius:3px;background:var(--a)}.blue{background:var(--b)}.amount{min-width:84px;text-align:right}
+.scroll{overflow:auto;margin-top:12px}table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:13px}td,th{font-weight:400;padding:10px 11px;text-align:left;border-bottom:1px solid #e8edf1}th{background:var(--soft);font-size:12px;font-weight:600;color:var(--muted)}td.raw{min-width:160px;width:36%;white-space:pre-wrap;overflow-wrap:anywhere}td.raw div{max-height:135px;overflow:auto}
+#pages button{padding:6px 12px}.link{border:none;box-shadow:none;background:none;color:var(--accent);padding:5px}
+dialog{width:min(620px,94vw);max-height:90vh;color:inherit;box-shadow:0 16px 84px #12263a38}dialog::backdrop{background:#12263a66;backdrop-filter:blur(2px)}
+#modelList{height:min(45vh,380px);overflow:auto;border-block:1px solid var(--line);margin-top:6px}.model{display:flex;align-items:center;padding:11px 6px;gap:12px;border-bottom:1px solid #ecf0f5;cursor:pointer}.model:hover,.model:has(:checked){background:#f2faf7}.model b,.model small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.model b{font-size:13px;font-weight:600}.model small{font-family:var(--mono);color:var(--muted);font-size:11px}.price{font-size:12px;color:var(--muted);flex:none}.end{justify-content:flex-end}.checks{display:flex;align-items:center;gap:7px;white-space:nowrap;font-size:13px;cursor:pointer}#confirmList{padding-left:18px;overflow-wrap:anywhere;max-height:26vh;overflow:auto}
+@media(max-width:850px){.grid{grid-template-columns:1fr}.wrap{max-width:665px}.controls{order:-1}.panel{padding:18px}.top p{font-size:14px}main{padding:26px 0 42px}.lab-title{margin-top:23px}}
+@media(max-width:540px){.wrap{width:93%}header .wrap{height:55px}.brand{font-size:21px}.row,.between{gap:8px}.caption{font-size:12px}.panel,dialog,#gate{padding:16px}#gate{padding-block:25px}.top{margin-bottom:18px}.steps button{padding:8px 11px}.steps input{width:72px}.cstats>div{padding-left:10px}.cstats b{font-size:19px}.lab-title h2{font-size:20px}.freqrow{gap:7px;grid-template-columns:31px 1fr 1fr}.freqcell{flex-direction:column-reverse;align-items:stretch;gap:3px}.track{flex:none;height:7px}.amount{text-align:left;min-width:0}.pair{gap:6px}.condition-summary{padding:9px}.condition-summary p{font-size:11px}.history-control{flex:1 1 100%}#history{flex:1;max-width:100%;width:0}.exports{gap:6px}.exports button{padding:8px 9px}.model{gap:7px;padding:10px 2px}.price{font-size:11px}.small{font-size:11.5px}#authState{font-size:11px}.col{gap:13px}.model small{font-size:10px}.model b{font-size:12px}.lab-title{gap:12px}.tally{font-size:12px}.prompt{font-size:14px}}
+
+.danger{color:#a73430}.danger-sure{color:white;background:#ae342e;border-color:#ae342e}.danger-sure:enabled:hover{background:#972e27;border-color:#972e27}
+.model:has(input[data-unsupported]){background:#fafbfc;cursor:default;color:#657487}.model:has(input[data-unsupported]) .price{max-width:42%;text-align:right;font-size:11.5px;white-space:normal}
+.condition summary{justify-content:flex-start;gap:8px}.condition summary span:last-child{margin-left:auto}
+#filters{gap:12px}.model:has(input[data-unsupported]) input{cursor:default}#deleteTitle,#deleteBody{overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<header><div class="wrap between">
+<div class="row"><a class="brand" href="/">Xi Li</a><span class="slash">/</span><span class="caption">Research Lab</span></div>
+<span id="authState">Checking access</span>
+</div></header>
+<main class="wrap">
+<section class="panel" id="gate">
+<div class="eyebrow">Research workspace</div>
+<h1>Conditional Probability</h1>
+<p id="gateText" role="status">Checking your intranet session…</p>
+<div id="loginRow" hidden>
+<div class="row wrapline"><a href="https://intranet.ximarketing.ai/login" target="_blank" rel="noopener noreferrer" class="btn primary">Sign in to Intranet ↗</a><button id="recheck">Check access</button></div>
+<div class="small">After signing in, return to this tab. This page will check again.</div>
+</div>
+</section>
+<div id="workspace" hidden>
+<div class="top"><h1>Conditional Probability</h1>
+<p>Compare how language models rate fear in two outbreak scenarios on a scale of 1 to 7.</p></div>
+<div id="message" class="errorbox" role="alert" hidden></div>
+<div class="grid">
+<section class="panel">
+<div class="between"><h2>Two questions</h2><span class="tag">Independent sessions</span></div>
+<div id="conditions"></div>
+<p class="promptnote small">Each request contains one question only. No chat history, shared session or fixed seed is sent. The model receives the English text shown above.</p>
+</section>
+<section class="panel col controls">
+<div class="between"><h2>New experiment</h2><span id="modelCount" class="small">OpenRouter</span></div>
+<div class="between"><span class="fld">Models</span><button id="choose"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 8h12M8 2v12"/></svg>Choose models</button></div>
+<div id="chips" class="chips"></div>
+<div>
+<label class="fld" for="repeat">Repetitions per question</label>
+<div class="steps" id="steps">
+<button data-n="100">100</button><button data-n="200">200</button><button data-n="400">400</button>
+<input id="repeat" aria-label="Custom repetitions per question" title="Enter a custom number of repetitions per question" type="number" inputmode="numeric" value="100" min="1" max="10000" step="1">
+</div></div>
+<div id="tally" class="tally" aria-live="polite"></div>
+<div class="push"><button class="primary wide" id="start" disabled>Start experiment</button>
+<div class="small mt low" id="autoSave">Results save to the server after every request. You can close this tab after starting.</div></div>
+</section>
+</div>
+<div class="between wrapline lab-title"><h2>Results</h2><div class="row history-control"><label class="muted" for="history">Run history</label><select id="history" disabled><option>No runs yet</option></select><button class="link" id="refresh" aria-label="Refresh history" title="Refresh history"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M20 11a8 8 0 1 0-2 6M20 5v6h-6"/></svg></button></div></div>
+<div class="panel" id="empty"><div class="icon"><svg width="40" height="32" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" fill="none" viewBox="0 0 40 32" aria-hidden="true"><path d="M4 27v-5M12 27V13M20 27V4M28 27V9M36 27v-9"/></svg></div><h3>No saved runs yet</h3><p class="muted">Choose your models and start an experiment to see both score distributions.</p></div>
+<div id="results" hidden>
+<div class="panel">
+<div class="between wrapline">
+<div class="row wrapline"><span class="tag" id="state"></span><strong id="progressText"></strong><button id="toggle" hidden>Pause</button></div>
+<div class="row exports wrapline"><button id="csv" title="Download individual responses">Raw CSV ↓</button><button id="summaryCsv" title="Download counts and percentages">Summary CSV ↓</button><button id="json" title="Download full run and question texts">JSON ↓</button></div>
+</div>
+<progress id="progress" value="0" max="1"></progress>
+<div class="between wrapline"><span class="muted" id="meta"></span><span class="muted" id="cost"></span></div>
+<div id="runNote" class="errorbox" hidden></div>
+</div>
+<div class="between wrapline mt2"><h2>Score distributions</h2><span class="small">Percentages use valid scores within each question.</span></div>
+<div id="charts"></div>
+<section class="panel">
+<div class="between wrapline"><h2>Individual responses</h2>
+<div class="row wrapline"><select id="group" aria-label="Filter by question"><option value="">Both questions</option><option value="1">Question A</option><option value="2">Question B</option></select>
+<select id="status" aria-label="Filter by outcome"><option value="">All outcomes</option><option value="ok">Valid</option><option value="invalid">Invalid</option><option value="error">Failed</option></select></div></div>
+<div class="scroll"><table><thead><tr><th>Model</th><th>Question</th><th>Trial</th><th>Score</th><th>Response or error</th><th>Time</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="between mt" id="pages"><span id="pageText" class="small"></span><div class="row"><button id="prev">Previous</button><button id="next">Next</button></div></div>
+</section>
+<div class="small mt">A valid response is a single digit from 1 to 7 after trimming whitespace. Invalid responses and failed requests are saved separately and excluded from scores. Exports include all recorded trials, regardless of the table filters. Raw CSV escapes formula-like cells for spreadsheet safety. JSON preserves the original text.</div>
+<div class="between wrapline mt2"><span id="clearInfo" class="small">Deleting data also removes the saved responses from the server.</span><div class="row wrapline"><button id="deleteOne" class="danger">Delete this run</button><button id="deleteAll" class="danger">Clear all data</button></div></div>
+</div>
+</div>
+</main>
+<dialog id="picker">
+<div class="between"><h2>Choose models</h2><button class="link" data-close>Close</button></div>
+<div class="row mt"><input id="search" type="search" class="grow" placeholder="Search by name or model ID" aria-label="Search models" autocomplete="off" spellcheck="false"><label class="checks"><input type="checkbox" id="freeOnly">Free only</label></div>
+<div class="between wrapline mt" id="filters"><label class="checks"><input type="checkbox" id="compatible">Survey-compatible only</label><span class="small">Other models are listed with their limitations.</span></div>
+<div class="between mt small"><span id="match"></span><span>Input / output · USD per 1M tokens</span></div>
+<div id="modelList"></div>
+<div class="between mt"><span class="muted" id="chosenCount"></span><div class="row"><button class="link" id="clear">Clear</button><button class="primary" id="apply">Apply selection</button></div></div>
+</dialog>
+<dialog id="confirm"><h2>Confirm experiment</h2><p id="confirmBody" class="mt"></p><ul id="confirmList"></ul>
+<p class="muted" id="limits"></p>
+<p class="muted mt">Starting this run uses the site's OpenRouter account. Actual costs depend on model pricing, input, output and reasoning tokens. Free models may have daily limits.</p>
+<div class="row end mt2"><button data-close>Cancel</button><button id="go" class="primary">Start run</button></div>
+</dialog>
+<dialog id="deleteDialog">
+<h2 id="deleteTitle"></h2><p id="deleteBody" class="mt"></p>
+<p class="mt muted">Download anything you need first. This action cannot be undone.</p>
+<div id="typeRow" class="mt"><label for="typeClear">Type <b>CLEAR</b> to confirm</label> <input type="text" id="typeClear" autocomplete="off" size="8"></div>
+<div class="row end mt2"><button data-close autofocus>Cancel</button><button class="danger-sure" id="deleteConfirm">Delete</button></div>
+</dialog>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+function el(tag, cls='', text='') {
+  const n=document.createElement(tag); n.className=cls; n.textContent=text; return n;
+}
+const apiRoot='https://intranet.ximarketing.ai/research/conditionalprob/api';
+const fmt=n=>Number(n).toLocaleString('en-US');
+const usd=n=>n==null?'Variable':'$'+Number(n.toFixed(6));
+const letter=q=>q===1?'A':'B';
+const nameOf=id=>catalog.find(m=>m.id===id)?.name || id;
+let config, catalog=[], selection=[], draft=new Set(), jobs=[], current=null;
+let checking=false, submitting=false, jobVersion=0, timer=0, page=0;
+let loggedIn=false, loadingModels=false;
+const busy=s=>['running','pausing'].includes(s);
+const isActive=()=>jobs.some(j=>busy(j.status));
+const stamp=s=>new Date(s).toLocaleString('en-US',{month:'short',day:'numeric',year:'numeric',hour:'2-digit',minute:'2-digit',second:'2-digit'});
+function message(t='') {$('message').textContent=t; $('message').hidden=!t}
+function signedOut(network=false) {
+  loggedIn=false;
+  clearTimeout(timer); jobVersion++;
+  for(const d of document.querySelectorAll('dialog[open]')) d.close();
+  $('workspace').hidden=true; $('gate').hidden=false; $('loginRow').hidden=false;
+  $('authState').textContent=network?'Connection unavailable':'Private workspace'; $('authState').className='';
+  $('gateText').textContent=network?'The study server could not be reached. Check your connection and try again.':'Sign in with your website intranet account to choose OpenRouter models, run the study and download saved results.';
+  current=null; jobs=[]; catalog=[]; selection=[];
+  for (const id of ['conditions','rows','charts','history','chips','modelList','confirmList']) $(id).replaceChildren();
+  $('results').hidden=true;
+}
+async function api(path,body) {
+  const options={credentials:'include',cache:'no-store',redirect:'error'};
+  if(body!==undefined) Object.assign(options,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+  const response=await fetch(apiRoot+path,options);
+  if(response.status===401) {signedOut(); throw new Error('Sign in again to continue.')}
+  const data=await response.json().catch(()=>null);
+  if(!response.ok||!data) throw new Error(data?.error || 'Study server unavailable ('+response.status+'). Try refreshing.');
+  return data;
+}
+async function connect() {
+  if(checking||loggedIn)return;
+  checking=true; $('recheck').disabled=true;
+  try {
+    config=await api('/config'); loggedIn=true;
+    $('authState').textContent='Intranet connected';$('authState').className='on';
+    $('gate').hidden=true; $('workspace').hidden=false;
+    $('repeat').value=config.repeats; renderQuestions(); update(); message();
+    await refresh();
+  }catch(e) {
+    if(loggedIn) message(e.message);
+    else if(e.message!=='Sign in again to continue.') signedOut(true);
+  }finally{checking=false;$('recheck').disabled=false}
+}
+$('recheck').onclick=connect;
+window.addEventListener('focus',()=>{if(!loggedIn)connect()});
+window.addEventListener('pageshow',e=>{if(e.persisted) {signedOut();connect()}});
+function renderQuestions() {
+  $('conditions').replaceChildren();
+  config.questions.forEach((prompt,i)=>{
+    const c=el('div','condition'), d=el('details');
+    const numbers=el('div','cstats');
+    const matches=[/([\d,]+) people in/,/([\d,]+) were killed/,/([\d,]+) survived/];
+    ['Infected','Deaths','Survivors'].forEach((k,j)=>{
+      const v=el('div'); v.append(el('b','',prompt.match(matches[j])?.[1]||'—'),el('span','muted',k));numbers.append(v);
+    });
+    const toggle=el('summary');
+    toggle.replaceChildren(el('span','tag '+(i?'b':'a'),'Question '+letter(i+1)),el('span','','View full prompt'));
+    toggle.className='between wide';
+    d.append(toggle,el('p','prompt',prompt));
+    d.ontoggle=()=>{toggle.lastChild.textContent=d.open?'Hide prompt':'View full prompt'};
+    c.append(d,numbers);$('conditions').append(c);
+  });
+}
+function update() {
+  const n=Number($('repeat').value), k=selection.length;
+  const allowed=Number.isInteger(n)&&n>=1&&n<=10000&&n*2*k<=40000;
+  document.querySelectorAll('[data-n]').forEach(b=>{b.classList.toggle('selected',n===+b.dataset.n);b.setAttribute('aria-pressed',String(n===+b.dataset.n))});
+  $('modelCount').textContent=k?k+' selected':'OpenRouter';
+  $('chips').replaceChildren();
+  for(const id of selection) {
+    const b=el('button');b.title='Remove '+id; b.setAttribute('aria-label',b.title);
+    b.append(el('span','',nameOf(id)),document.createTextNode('×'));
+    b.onclick=()=>{selection=selection.filter(x=>x!==id); update()};$('chips').append(b);
+  }
+  const tally=$('tally');
+  if(allowed) {
+    tally.replaceChildren('A × '+fmt(n)+'  +  B × '+fmt(n)+'  =  ',el('b','',fmt(n*2)+' requests per model'));
+    if(k)tally.append(el('div','',k+' model'+(k===1?'':'s')+' · '+fmt(n*2*k)+' total requests'));
+  }else tally.replaceChildren(el('span','err','Use 1–10,000 repetitions per question, with up to 40,000 requests per run.'));
+  $('start').disabled=!allowed||!k||submitting||isActive();
+  $('start').textContent=isActive()?'Experiment in progress':'Start experiment';
+  $('autoSave').textContent=isActive()?'One experiment can run at a time. View or pause the active run below.':'Each result is saved on the server. You can close this tab after starting.';
+}
+$('repeat').oninput=update;
+document.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{$('repeat').value=b.dataset.n;update()});
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+function price(m) {return m.free?'Free':usd(m.input)+' / '+usd(m.output)}
+function markChoices(){
+  $('chosenCount').textContent=draft.size+' of 8 selected';
+  for(const box of $('modelList').querySelectorAll('input')){
+    box.checked=draft.has(box.value);box.disabled=box.hasAttribute('data-unsupported')||(!box.checked&&draft.size>=8);
+  }
+  $('apply').disabled=loadingModels;
+}
+function showModels(){
+  const terms=$('search').value.toLowerCase().trim().split(/\s+/);
+  const models=catalog.filter(m=>(!$('compatible').checked||m.eligible!==false)&&(!$('freeOnly').checked||m.free)&&terms.every(s=>(m.name+' '+m.id).toLowerCase().includes(s)));
+  models.sort((a,b)=>Number(a.eligible===false)-Number(b.eligible===false));
+  const fragment=document.createDocumentFragment();
+  for(const m of models){
+    const label=el('label','model'),box=el('input'),detail=el('span','grow');
+    box.type='checkbox';box.value=m.id;
+    if(m.eligible===false)box.setAttribute('data-unsupported','');
+    box.onchange=()=>{if(box.checked)draft.add(m.id);else draft.delete(m.id);markChoices()};
+    detail.append(el('b','',m.name),el('small','',m.id));label.title=m.id;
+    label.append(box,detail,m.eligible===false?el('span','price',m.reason||'Text chat unavailable'):el('span',m.free?'tag a':'price',price(m)));fragment.append(label);
+  }
+  if(!models.length)fragment.append(el('p','muted mt',loadingModels?'Loading OpenRouter models…':'No matching models. Try another search.'));
+  $('match').textContent=models.length+' models';
+  $('modelList').replaceChildren(fragment);$('modelList').scrollTop=0;markChoices();
+}
+$('choose').onclick=async()=>{
+  draft=new Set(selection);$('search').value='';$('freeOnly').checked=false;$('compatible').checked=false;
+  $('picker').showModal();$('search').focus();
+  loadingModels=true;showModels();
+  try{
+    const data=await api('/models');catalog=data.models;
+    for(const id of draft)if(!catalog.some(m=>m.id===id&&m.eligible!==false))draft.delete(id);
+    loadingModels=false;showModels();
+  }catch(e){loadingModels=false;$('modelList').replaceChildren(el('p','err mt',e.message+' Reopen the picker to retry.'))}
+};
+$('search').oninput=$('compatible').onchange=$('freeOnly').onchange=showModels;
+$('clear').onclick=()=>{draft.clear();markChoices()};
+$('apply').onclick=()=>{selection=[...draft];$('picker').close();update()};
+$('start').onclick=()=>{
+  const n=+$('repeat').value;
+  $('confirmBody').textContent=fmt(n)+' repetitions of Question A and '+fmt(n)+' of Question B for each selected model. '+fmt(n*2*selection.length)+' independent requests in total.';
+  $('confirmList').replaceChildren(...selection.map(id=>{
+    const model=catalog.find(m=>m.id===id);
+    return el('li','mono',id+' · '+(model?price(model):'Variable'));
+  }));
+  $('limits').textContent='Input / output rates in USD per million tokens. Each request has an output limit of '+fmt(config.max_tokens)+' tokens. Other sampling settings use the model defaults.';
+  $('confirm').showModal();
+};
+$('go').onclick=async()=>{
+  if(submitting)return;
+  submitting=true;$('go').disabled=true;update();message();
+  try {
+    const data=await api('/runs',{models:selection.slice(),repeats:+$('repeat').value});
+    $('confirm').close();await refresh(data.id);$('results').scrollIntoView({block:'start'});
+  }catch(e){$('confirm').close();message(e.message+' Check run history before starting again.');if(loggedIn)await refresh().catch(()=>{})}
+  finally{submitting=false;$('go').disabled=false;update()}
+};
+function listHistory(id){
+  const select=$('history');select.replaceChildren();select.disabled=!jobs.length;
+  if(!jobs.length)select.append(new Option('No runs yet',''));
+  for(const r of jobs){
+    const option=new Option(stamp(r.created)+' · '+r.status+' · '+r.models.join(', ')+' · '+fmt(r.repeats)+' each',r.id);
+    select.append(option);
+  }
+  select.value=id||'';
+}
+async function refresh(id=current?.id) {
+  clearTimeout(timer);const version=++jobVersion;
+  const data=await api('/runs');if(version!==jobVersion)return;
+  jobs=data.runs;
+  if(!jobs.some(j=>j.id===id)) id=jobs.find(j=>busy(j.status))?.id||jobs[0]?.id;
+  listHistory(id);update();$('empty').hidden=!!id;
+  if(id)await loadJob(id);
+  else {$('results').hidden=true;current=null}
+}
+async function loadJob(id){
+  const version=++jobVersion;clearTimeout(timer);
+  const different=id!==current?.id;
+  if(different){current=null;page=0;$('results').hidden=true;$('group').value='';$('status').value=''}
+  const previous=current?.results||[];
+  try{
+    const r=await api('/runs/'+encodeURIComponent(id)+'?since='+previous.length);
+    if(version!==jobVersion)return;
+    if(r.id!==id||r.done!==previous.length+r.results.length)throw new Error('Result count changed. Refresh history to reload this run.');
+    const {results,...metadata}=r;
+    current={...metadata,results:previous.concat(results)};
+    jobs=jobs.map(j=>j.id===id?metadata:j);
+    listHistory(id);update();render();
+    if(busy(r.status))timer=setTimeout(()=>loadJob(id),2500);
+    else if(isActive())timer=setTimeout(()=>refresh(id).catch(e=>message(e.message)),8000);
+    if($('message').dataset.poll){message();delete $('message').dataset.poll}
+  }catch(e) {
+    if(version!==jobVersion||!loggedIn)return;
+    $('message').dataset.poll='1';message(e.message+' Reconnecting…');
+    timer=setTimeout(()=>loadJob(id),6500);
+  }
+}
+$('history').onchange=()=>loadJob($('history').value);
+$('refresh').onclick=()=>{message();refresh($('history').value).catch(e=>message(e.message))};
+$('toggle').onclick=async()=>{
+  if(!current)return;
+  const id=current.id,action=current.status==='paused'?'resume':'pause';
+  $('toggle').disabled=true;clearTimeout(timer);jobVersion++;
+  try{await api('/runs/'+encodeURIComponent(id)+'/'+action,{});message()}
+  catch(e){message(e.message)}
+  finally{if(loggedIn)await refresh(id).catch(e=>message(e.message));$('toggle').disabled=false}
+};
+function distributions(r){
+  const groups=new Map(r.models.map(id=>[id,[1,2].map(question=>({
+    model:id,question,done:0,valid:0,invalid:0,failed:0,sum:0,counts:Array(7).fill(0)
+  }))]));
+  for(const item of r.results) {
+    const d=groups.get(item.model)[item.question-1];d.done++;
+    if(item.status==='ok'&&Number.isInteger(item.score)&&item.score>=1&&item.score<=7) {
+      d.valid++;d.sum+=item.score;d.counts[item.score-1]++;
+    } else if(item.status==='error')d.failed++;
+    else d.invalid++;
+  }
+  return [...groups.values()].flat().map(({sum,...d})=>({...d,mean:d.valid?sum/d.valid:null,
+    percentages:d.counts.map(n=>d.valid?n*100/d.valid:null)}));
+}
+function drawChart(id,pair){
+  const chart=el('article','panel chart');
+  chart.append(el('h3','',nameOf(id)));
+  if(nameOf(id)!==id)chart.append(el('div','modelid small mono',id));
+  const stats=el('div','pair');
+  for(const [i,g] of pair.entries()){
+    const block=el('div','condition-summary '+(i?'b':'a'));
+    block.append(el('strong','','Question '+letter(g.question)),el('b','',g.valid?g.mean.toFixed(2)+' mean':'No scores yet'),
+      el('p','',fmt(g.done)+' / '+fmt(current.repeats)+' recorded'),el('p','',fmt(g.valid)+' valid · '+fmt(g.invalid)+' invalid · '+fmt(g.failed)+' failed'));
+    stats.append(block);
+  }
+  chart.append(stats);
+  const head=el('div','freqrow freqhead');head.append(...['Score','A · Count (%)','B · Count (%)'].map(s=>el('span','',s)));chart.append(head);
+  for(let i=0;i<7;i++){
+    const row=el('div','freqrow');row.append(el('div','score',i+1));
+    for(const [j,d] of pair.entries()){
+      const p=d.percentages[i],cell=el('div','freqcell'),track=el('div','track'),bar=el('div',j?'fill blue':'fill');
+      bar.style.width=(p||0)+'%';track.append(bar);
+      cell.append(track,el('span','amount',fmt(d.counts[i])+' ('+(p==null?'—':p.toFixed(1)+'%')+')'));row.append(cell);
+    }
+    chart.append(row);
+  }
+  return chart;
+}
+function render() {
+  const r=current;
+  $('empty').hidden=true;$('results').hidden=false;
+  $('deleteOne').disabled=busy(r.status);
+  $('deleteAll').disabled=isActive();
+  $('clearInfo').textContent=isActive()?'Pause the active run before clearing its data.':'Deleting a run removes its responses from the server.';
+  $('state').textContent=r.status[0].toUpperCase()+r.status.slice(1);
+  $('state').className='tag '+(r.status==='completed'?'a':r.status==='running'?'b':'warn');
+  $('progress').max=r.total;$('progress').value=r.done;
+  $('progressText').textContent=fmt(r.done)+' / '+fmt(r.total)+' recorded';
+  $('toggle').hidden=!['running','paused'].includes(r.status);
+  $('toggle').textContent=r.status==='paused'?'Resume':'Pause';
+  $('toggle').disabled=r.status==='paused'&&isActive();
+  $('runNote').hidden=!r.note;$('runNote').textContent=r.note;
+  $('meta').textContent=stamp(r.created)+' · '+fmt(r.repeats)+' per question · '+r.models.length+' model'+(r.models.length===1?'':'s');
+  let cost=0, n=0;
+  for(const a of r.results)if(typeof a.cost==='number'){cost+=a.cost;n++}
+  $('cost').textContent=n?'Reported cost: '+usd(cost)+(n<r.done?' ('+fmt(n)+' of '+fmt(r.done)+' requests)':''):'Cost not reported';
+  const summary=distributions(r);
+  $('charts').replaceChildren(...r.models.map((id,i)=>drawChart(id,summary.slice(2*i,2*i+2))));
+  displayRows();
+}
+function displayRows(){
+  if(!current)return;
+  const q=$('group').value,status=$('status').value,items=current.results.filter(a=>(!q||a.question===+q)&&(!status||a.status===status));
+  const size=20;page=Math.max(0,Math.min(page,Math.ceil(items.length/size)-1));
+  const first=page*size,end=Math.min(items.length,first+size);
+  $('rows').replaceChildren();
+  for(const a of items.slice(first,end)){
+    const tr=el('tr'),cell=el('td','raw');
+    cell.append(el('div','',a.error||a.raw||'(Empty response)'));
+    tr.append(el('td','mono',a.model),el('td','',letter(a.question)),el('td','',a.trial),
+      el('td',a.status==='error'?'err':'',a.score??(a.status==='error'?'Failed':'Invalid')),cell,el('td','',a.latency_ms==null?'—':(a.latency_ms/1000).toFixed(2)+' s'));
+    $('rows').append(tr);
+  }
+  $('pageText').textContent=items.length?fmt(first+1)+'–'+fmt(end)+' of '+fmt(items.length):'No responses to show';
+  $('prev').disabled=!page;$('next').disabled=end>=items.length;
+}
+$('prev').onclick=()=>{page--;displayRows()};$('next').onclick=()=>{page++;displayRows()};
+$('group').onchange=$('status').onchange=()=>{page=0;displayRows()};
+function save(content,mime,suffix){
+  const url=URL.createObjectURL(new Blob([content],{type:mime}));
+  const link=el('a'); link.href=url;link.download='conditionalprob-'+current.id+'-'+suffix;
+  document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
+}
+function field(value){
+  let text=String(value??'');
+  // Keep spreadsheet applications from treating model replies as formulas.
+  if(typeof value==='string'&&/^[\s\u0000-\u001f]*[=+@-]/.test(text))text="'"+text;
+  return '"'+text.replaceAll('"','""')+'"';
+}
+function csv(columns,rows,file){
+  const lines=[columns.join(',')];
+  for(const row of rows)lines.push(row.map(field).join(','));
+  save('\uFEFF'+lines.join('\r\n')+'\r\n','text/csv;charset=utf-8',file);
+}
+$('csv').onclick=()=>{
+  const r=current;
+  csv(['run_id','run_created_utc','model','question','trial','score','status','raw','error','created_utc','latency_ms','cost_usd','provider','actual_model','prompt_tokens','completion_tokens','finish_reason','generation_id','prompt','repetitions_per_question','max_tokens'],
+    r.results.map(a=>[r.id,r.created,a.model,letter(a.question),a.trial,a.score,a.status,a.raw,a.error,a.created,a.latency_ms,a.cost,a.provider,a.actual_model,a.prompt_tokens,a.completion_tokens,a.finish_reason,a.generation_id,r.questions[a.question-1],r.repeats,r.max_tokens]),'responses.csv');
+};
+$('summaryCsv').onclick=()=>{
+  const r=current;
+  csv(['run_id','model','question','planned','recorded','valid','invalid','failed','mean','score','count','percent_of_valid'],
+    distributions(r).flatMap(d=>d.counts.map((n,i)=>[r.id,d.model,letter(d.question),r.repeats,d.done,d.valid,d.invalid,d.failed,d.mean,i+1,n,d.percentages[i]])),'distribution.csv');
+};
+$('json').onclick=()=>save(JSON.stringify({...current,distributions:distributions(current)},null,2),'application/json','study.json');
+
+let pendingDeletion;
+function confirmDelete(all){
+  if(!current || (all?isActive():busy(current.status)))return;
+  pendingDeletion=all?{path:'/runs/clear',body:{confirm:'CLEAR',ids:jobs.map(j=>j.id)}}:{path:'/runs/'+current.id+'/delete',body:{confirm:current.id}};
+  $('deleteTitle').textContent=all?'Clear all experiment data?':'Delete this experiment?';
+  $('deleteBody').textContent=all?'This will permanently remove all '+jobs.length+' saved runs and their responses from the study server.':'This will permanently delete the run started '+stamp(current.created)+', including '+fmt(current.done)+' recorded responses and any pending requests.';
+  $('typeRow').hidden=!all;$('typeClear').value='';
+  $('deleteConfirm').textContent=all?'Clear all data':'Delete run';
+  $('deleteConfirm').disabled=all;
+  $('deleteDialog').showModal();
+}
+$('typeClear').oninput=()=>{$('deleteConfirm').disabled=$('typeClear').value!=='CLEAR'};
+$('deleteOne').onclick=()=>confirmDelete(false);
+$('deleteAll').onclick=()=>confirmDelete(true);
+$('deleteConfirm').onclick=async()=>{
+  const target=pendingDeletion;
+  if(!target||target.path==='/runs/clear'&&$('typeClear').value!=='CLEAR')return;
+  $('deleteConfirm').disabled=true;pendingDeletion=null;
+  try{
+    await api(target.path,target.body);
+    current=null; $('rows').replaceChildren();$('charts').replaceChildren();$('results').hidden=true;
+    message();await refresh();
+  }catch(e){message(e.message)}
+  finally{$('deleteDialog').close()}
+};
+connect();
+</script>
+</body>
+</html>
